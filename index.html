@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyBorg Code</title>
+<meta name="description" content="PyBorg Code: editor de código para hubs SPIKE Prime com Pybricks ou com o sistema SPIKE, com Bluetooth e extensões.">
+<meta name="theme-color" content="#121c27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons@0.0.36/dist/codicon.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <nav id="atividades" aria-label="Painéis">
+    <div class="marca" title="PyBorg Code"><img src="icons/icon-192.png" alt="PyBorg Code" width="30" height="30"></div>
+    <button class="atv ativo" data-painel="arquivos" title="Arquivos" aria-label="Arquivos"></button>
+    <button class="atv" data-painel="extensoes" title="Extensões" aria-label="Extensões"></button>
+    <div id="atividades-ext"></div>
+    <div class="espaco"></div>
+    <button class="atv" data-painel="ajuda" title="Ajuda e atalhos" aria-label="Ajuda"></button>
+    <button class="atv" data-painel="config" title="Configurações" aria-label="Configurações"></button>
+  </nav>
+
+  <div id="principal">
+    <header id="barra">
+      <div class="sistema" role="radiogroup" aria-label="Sistema do hub">
+        <button role="radio" data-sistema="pybricks" title="Hub com o firmware Pybricks">Pybricks</button>
+        <button role="radio" data-sistema="spike" title="Hub com o sistema original da LEGO (SPIKE App 3)">SPIKE</button>
+      </div>
+      <button id="btn-conectar" class="redondo bt" title="Conectar ao hub (Bluetooth)" aria-label="Conectar ao hub"></button>
+      <div id="hub-info" aria-live="polite">
+        <span class="luz" aria-hidden="true"></span>
+        <span class="hub-textos"><strong id="hub-nome">Nenhum hub</strong><span id="hub-detalhe">Clique no Bluetooth para conectar</span></span>
+      </div>
+      <div class="separador"></div>
+      <button id="btn-rodar" class="redondo rodar" title="Rodar o programa (F5)" aria-label="Rodar"></button>
+      <button id="btn-parar" class="redondo parar" title="Parar o programa (F6)" aria-label="Parar"></button>
+      <button id="btn-baixar" class="redondo pequeno" title="Só enviar para o hub, sem rodar (para começar pelo botão do hub)" aria-label="Enviar sem rodar"></button>
+      <button id="btn-repl" class="redondo pequeno" title="Terminal interativo do hub (REPL)" aria-label="REPL"></button>
+      <label id="slot-caixa" class="slot" title="Espaço (slot) do hub SPIKE onde o programa fica guardado" hidden>
+        Slot <select id="slot"></select>
+      </label>
+      <div id="barra-ext" aria-label="Botões das extensões"></div>
+      <div class="espaco"></div>
+      <div id="progresso" hidden><div class="trilho"><div class="enchimento"></div></div><span class="texto"></span></div>
+      <button id="btn-instalar" class="botao" hidden>Instalar app</button>
+    </header>
+
+    <div id="corpo">
+      <aside id="lateral">
+        <section class="painel" data-painel="arquivos">
+          <header class="painel-topo">
+            <h2>Arquivos</h2>
+            <div class="painel-botoes">
+              <button class="mini" id="arq-novo" title="Novo arquivo"></button>
+              <button class="mini" id="arq-abrir" title="Abrir arquivo do PC (fica ligado: Ctrl+S salva nele)"></button>
+              <button class="mini" id="arq-importar" title="Importar cópia de arquivos .py"></button>
+              <button class="mini" id="arq-zip" title="Baixar todos os arquivos (.zip)"></button>
+            </div>
+          </header>
+          <ul id="lista-arquivos" class="lista" role="listbox" aria-label="Arquivos do projeto"></ul>
+          <h3 class="subtitulo">Funções deste arquivo</h3>
+          <input id="filtro-estrutura" class="campo pequeno" type="search" placeholder="Procurar função…" spellcheck="false">
+          <ul id="estrutura" class="lista estrutura"></ul>
+        </section>
+
+        <section class="painel" data-painel="extensoes" hidden>
+          <header class="painel-topo">
+            <h2>Extensões</h2>
+            <div class="painel-botoes">
+              <button class="mini" id="ext-nova" title="Criar extensão nova"></button>
+              <button class="mini" id="ext-instalar" title="Instalar extensão (.js)"></button>
+            </div>
+          </header>
+          <div id="lista-extensoes" class="painel-conteudo"></div>
+          <p class="nota">Também dá para colocar arquivos <code>.js</code> na pasta <code>cyborg_ide/extensions</code>. O guia está em <a href="extensions/LEIA-ME.md" target="_blank">extensions/LEIA-ME.md</a>.</p>
+        </section>
+
+        <section class="painel" data-painel="config" hidden>
+          <header class="painel-topo"><h2>Configurações</h2></header>
+          <form id="form-config" class="painel-conteudo config"></form>
+        </section>
+
+        <section class="painel" data-painel="ajuda" hidden>
+          <header class="painel-topo"><h2>Ajuda</h2></header>
+          <div class="painel-conteudo ajuda" id="ajuda"></div>
+        </section>
+      </aside>
+      <div class="divisor vertical" id="div-lateral" role="separator" aria-orientation="vertical"></div>
+
+      <main id="area">
+        <div id="abas" role="tablist"></div>
+        <div id="faixa-disco" hidden></div>
+        <div id="editor"><div id="carregando">Carregando o editor…</div></div>
+        <div class="divisor horizontal" id="div-terminal" role="separator" aria-orientation="horizontal"></div>
+        <section id="terminal-area">
+          <div class="terminal-topo">
+            <span class="titulo">Terminal</span>
+            <span id="terminal-dica"></span>
+            <div class="espaco"></div>
+            <button class="mini" id="term-copiar" title="Copiar tudo"></button>
+            <button class="mini" id="term-salvar" title="Salvar como .txt"></button>
+            <button class="mini" id="term-limpar" title="Limpar"></button>
+          </div>
+          <div id="terminal"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="rodape">
+      <span id="st-arquivo"></span>
+      <span id="st-salvo"></span>
+      <span id="rodape-ext-esq"></span>
+      <div class="espaco"></div>
+      <span id="rodape-ext"></span>
+      <span id="st-cursor"></span>
+      <span id="st-sistema"></span>
+    </footer>
+  </div>
+</div>
+
+<div id="avisos"></div>
+<div id="modal-fundo" hidden><div id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="menu-contexto" role="menu" hidden></div>
+<input type="file" id="input-importar" accept=".py,.txt" multiple hidden>
+<input type="file" id="input-extensao" accept=".js,.mjs" hidden>
+
+<!-- Bibliotecas (ficam guardadas no app depois da primeira vez). A ordem importa: o loader do editor vem por último. -->
+<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pybricks/mpy-cross-v6@2.0.0/build/mpy-cross-v6.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
