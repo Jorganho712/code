@@ -1,8 +1,8 @@
 // Guarda o app no computador para abrir mesmo sem internet ou sem o servidor ligado.
-const VERSAO = 'pyborg-code-v2';
+const VERSAO = 'cyborthon-v3';
 const APP = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-192.png',
-  'icons/icon-512.png', 'icons/apple-touch-icon.png',
+  'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo-cyborg.jpg',
   'js/main.js', 'js/util.js', 'js/db.js', 'js/arquivos.js', 'js/compilador.js', 'js/hub.js', 'js/hub-pybricks.js',
   'js/hub-spike.js', 'js/terminal.js', 'js/editor.js', 'js/extensoes.js', 'js/paineis.js', 'js/monaco-worker.js',
   'js/vscode-compat.js',

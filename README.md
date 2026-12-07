@@ -1,4 +1,6 @@
-# PyBorg Code
+# Cyborthon
+
+**Cyborg + Python** — o editor da Equipe de Robótica Cyborg.
 
 Editor de código para hubs **LEGO SPIKE Prime** com **Pybricks** ou com o sistema **SPIKE** original,
 com Bluetooth e extensões.

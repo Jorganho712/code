@@ -405,7 +405,7 @@ export default {
       const qi = app.ui.quickInput;
       if (!qi) return;
       const atual = app.guardar.ler('tema', 'Level Up');
-      const itens = [{ type: 'separator', label: 'dark themes' }, ...TEMAS.map((t) => ({ label: t.label })), { type: 'separator', label: 'PyBorg Code' }, { label: PADRAO_APP }];
+      const itens = [{ type: 'separator', label: 'dark themes' }, ...TEMAS.map((t) => ({ label: t.label })), { type: 'separator', label: 'Cyborthon' }, { label: PADRAO_APP }];
       const qp = qi.createQuickPick();
       qp.items = itens;
       qp.placeholder = 'Select Color Theme (Up/Down Keys to Preview)';

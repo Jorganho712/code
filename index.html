@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PyBorg Code</title>
-<meta name="description" content="PyBorg Code: editor de código para hubs SPIKE Prime com Pybricks ou com o sistema SPIKE, com Bluetooth e extensões.">
-<meta name="theme-color" content="#121c27">
+<title>Cyborthon</title>
+<meta name="description" content="Cyborthon (Cyborg + Python), da Equipe de Robótica Cyborg: editor de código para hubs SPIKE Prime com Pybricks ou com o sistema SPIKE, com Bluetooth e extensões.">
+<meta name="theme-color" content="#06090f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/icon-16.png" sizes="16x16" type="image/png">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Russo+One&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons@0.0.36/dist/codicon.css">
 <link rel="stylesheet" href="css/app.css">
@@ -21,7 +21,7 @@
 <body>
 <div id="app">
   <nav id="atividades" aria-label="Painéis">
-    <div class="marca" title="PyBorg Code"><img src="icons/icon-192.png" alt="PyBorg Code" width="30" height="30"></div>
+    <div class="marca" title="Cyborthon — Equipe de Robótica Cyborg"><img src="icons/icon-192.png" alt="Cyborthon" width="40" height="40"></div>
     <button class="atv ativo" data-painel="arquivos" title="Arquivos" aria-label="Arquivos"></button>
     <button class="atv" data-painel="extensoes" title="Extensões" aria-label="Extensões"></button>
     <div id="atividades-ext"></div>
@@ -51,6 +51,10 @@
       </label>
       <div id="barra-ext" aria-label="Botões das extensões"></div>
       <div class="espaco"></div>
+      <div id="marca-texto" aria-hidden="true">
+        <span class="nome"><span class="cybor">CYBOR</span><span class="thon">THON</span></span>
+        <span class="equipe">Equipe de Robótica Cyborg</span>
+      </div>
       <div id="progresso" hidden><div class="trilho"><div class="enchimento"></div></div><span class="texto"></span></div>
       <button id="btn-instalar" class="botao" hidden>Instalar app</button>
     </header>

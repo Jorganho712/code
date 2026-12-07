@@ -17,27 +17,27 @@ function definirTemas(monaco) {
   monaco.editor.defineTheme('cyborg-escuro', {
     base: 'vs-dark', inherit: true,
     rules: [
-      { token: 'keyword', foreground: 'f5c400' },
-      { token: 'string', foreground: '8fd6a8' },
-      { token: 'number', foreground: 'f4a26a' },
-      { token: 'comment', foreground: '6f8396', fontStyle: 'italic' },
+      { token: 'keyword', foreground: 'ff5a62' },
+      { token: 'string', foreground: '9fe9f7' },
+      { token: 'number', foreground: 'ffb38a' },
+      { token: 'comment', foreground: '5f7a8c', fontStyle: 'italic' },
     ],
     colors: {
-      'editor.background': '#16212d', 'editorGutter.background': '#16212d', 'editor.lineHighlightBackground': '#1d2c3c',
-      'editorLineNumber.foreground': '#4c6075', 'editorLineNumber.activeForeground': '#c9d6e3', 'editorCursor.foreground': '#f5c400',
-      'editor.selectionBackground': '#2c4560', 'editorIndentGuide.background1': '#22344a', 'minimap.background': '#141e29',
-      'editorWidget.background': '#1c2a3a', 'editorStickyScroll.background': '#1a2735',
+      'editor.background': '#0a1018', 'editorGutter.background': '#0a1018', 'editor.lineHighlightBackground': '#101a26',
+      'editorLineNumber.foreground': '#3c5366', 'editorLineNumber.activeForeground': '#9fe9f7', 'editorCursor.foreground': '#6fd6ec',
+      'editor.selectionBackground': '#1c3a52', 'editorIndentGuide.background1': '#16263a', 'minimap.background': '#080d14',
+      'editorWidget.background': '#101824', 'editorStickyScroll.background': '#101824',
     },
   });
   monaco.editor.defineTheme('cyborg-claro', {
     base: 'vs', inherit: true,
     rules: [
-      { token: 'keyword', foreground: '9a6b00', fontStyle: 'bold' },
-      { token: 'string', foreground: '17804f' },
+      { token: 'keyword', foreground: 'c8141e', fontStyle: 'bold' },
+      { token: 'string', foreground: '0d7590' },
       { token: 'number', foreground: 'b3541e' },
       { token: 'comment', foreground: '7d8d9c', fontStyle: 'italic' },
     ],
-    colors: { 'editor.background': '#ffffff', 'editor.lineHighlightBackground': '#f1f5f9', 'editorCursor.foreground': '#9a6b00' },
+    colors: { 'editor.background': '#ffffff', 'editor.lineHighlightBackground': '#eef5f8', 'editorCursor.foreground': '#0d7fa0' },
   });
 }
 

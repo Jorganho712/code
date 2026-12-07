@@ -1,5 +1,5 @@
 @echo off
-rem Abre o PyBorg Code. Pode criar um atalho deste arquivo na Area de Trabalho.
+rem Abre o Cyborthon. Pode criar um atalho deste arquivo na Area de Trabalho.
 cd /d "%~dp0"
 where pythonw >nul 2>nul
 if %errorlevel%==0 (

@@ -1,4 +1,4 @@
-# Como fazer extensões para o PyBorg Code
+# Como fazer extensões para o Cyborthon
 
 Uma extensão é um arquivo `.js` que acrescenta coisas ao app, como botões, painéis, atalhos, sugestões ou ações quando o programa roda.
 

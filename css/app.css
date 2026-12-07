@@ -1,41 +1,51 @@
-/* PyBorg Code: azul-ardósia de oficina com o amarelo do botão "Rodar" como destaque. */
+/* Cyborthon (Cyborg + Python): no estilo do escudo da Equipe de Robótica Cyborg.
+   Fundo preto-azulado, azul-gelo do contorno do escudo e dos louros, vermelho do "CYBORG" e prata.
+   (Os nomes --amarelo continuam por compatibilidade: agora são o azul-gelo de destaque.) */
 
 :root, [data-tema="escuro"] {
-  --fundo: #0f1822;
-  --painel: #15202c;
-  --superficie: #1a2735;
-  --editor: #16212d;
-  --borda: #253649;
-  --borda-forte: #34495f;
-  --texto: #e3eaf2;
-  --texto-suave: #8ea3b8;
-  --amarelo: #f5c400;
-  --amarelo-escuro: #c99f00;
-  --sobre-amarelo: #1d1600;
-  --azul: #4aa3ff;
-  --verde: #39c79a;
-  --vermelho: #ff6b5e;
-  --hover: rgba(255, 255, 255, .06);
-  --sombra: 0 10px 30px rgba(0, 0, 0, .45);
+  --fundo: #06090f;
+  --painel: #0b1119;
+  --superficie: #101824;
+  --editor: #0a1018;
+  --borda: #1a2838;
+  --borda-forte: #2a3f55;
+  --texto: #e6f3f8;
+  --texto-suave: #8aa9ba;
+  --amarelo: #6fd6ec;
+  --amarelo-escuro: #3fb3cf;
+  --sobre-amarelo: #04161c;
+  --azul: #6fd6ec;
+  --verde: #3fd39b;
+  --vermelho: #ff4b52;
+  --marca: #e3202a;
+  --marca-escura: #9e1219;
+  --prata: #c9d3dc;
+  --brilho: rgba(111, 214, 236, .35);
+  --hover: rgba(111, 214, 236, .08);
+  --sombra: 0 10px 30px rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
 [data-tema="claro"] {
-  --fundo: #dfe6ee;
-  --painel: #eef2f6;
+  --fundo: #dde5ec;
+  --painel: #edf2f6;
   --superficie: #f8fafc;
   --editor: #ffffff;
-  --borda: #cfd9e3;
-  --borda-forte: #b3c2d1;
-  --texto: #18232f;
-  --texto-suave: #586a7d;
-  --amarelo: #f2bf00;
-  --amarelo-escuro: #a57f00;
-  --sobre-amarelo: #1d1600;
-  --azul: #1f6fc4;
+  --borda: #cbd7e1;
+  --borda-forte: #aebfcd;
+  --texto: #0f1a24;
+  --texto-suave: #52677a;
+  --amarelo: #1597b5;
+  --amarelo-escuro: #0d7590;
+  --sobre-amarelo: #ffffff;
+  --azul: #0d7fa0;
   --verde: #13845f;
-  --vermelho: #c8362b;
-  --hover: rgba(0, 0, 0, .05);
-  --sombra: 0 10px 30px rgba(30, 45, 60, .18);
+  --vermelho: #c8202a;
+  --marca: #c8141e;
+  --marca-escura: #8e0e15;
+  --prata: #5b6b78;
+  --brilho: rgba(21, 151, 181, .25);
+  --hover: rgba(13, 127, 160, .07);
+  --sombra: 0 10px 30px rgba(20, 35, 50, .18);
   color-scheme: light;
 }
 
@@ -62,7 +72,7 @@ a { color: var(--azul); }
 #app { display: flex; height: 100vh; }
 #app.soltando::after {
   content: "Solte para abrir os arquivos"; position: fixed; inset: 12px; display: grid; place-items: center;
-  border: 3px dashed var(--amarelo); border-radius: 14px; background: rgba(15, 24, 34, .75); color: #fff; font-size: 22px; z-index: 50;
+  border: 3px dashed var(--amarelo); border-radius: 14px; background: rgba(6, 9, 15, .8); color: #fff; font-size: 22px; z-index: 50;
 }
 
 /* ---------- barra de atividades ---------- */
@@ -92,8 +102,8 @@ a { color: var(--azul); }
 .redondo.pequeno { width: 36px; height: 36px; }
 .redondo.ext { width: auto; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 18px; gap: 6px; display: flex; align-items: center; }
 .redondo.ext .rotulo { font-size: 13px; }
-.redondo.rodar { width: 54px; height: 54px; background: var(--amarelo); border-color: var(--amarelo); color: var(--sobre-amarelo); box-shadow: 0 0 0 4px rgba(245, 196, 0, .14); }
-.redondo.rodar:hover:not(:disabled) { background: #ffd633; border-color: #ffd633; }
+.redondo.rodar { width: 54px; height: 54px; background: radial-gradient(circle at 35% 30%, #c8f4fd, var(--amarelo) 55%, var(--amarelo-escuro)); border-color: var(--amarelo); color: var(--sobre-amarelo); box-shadow: 0 0 0 4px var(--brilho), 0 0 18px var(--brilho); }
+.redondo.rodar:hover:not(:disabled) { filter: brightness(1.12); box-shadow: 0 0 0 5px var(--brilho), 0 0 26px var(--brilho); }
 .redondo.parar { color: var(--vermelho); }
 .redondo.bt[data-estado="conectado"] { background: var(--azul); border-color: var(--azul); color: #fff; }
 .redondo.bt[data-estado="conectando"] { border-color: var(--azul); border-top-color: transparent; animation: girar 0.9s linear infinite; }
@@ -202,7 +212,7 @@ a { color: var(--azul); }
 .aba-pendente { color: var(--amarelo); font-size: 12px; }
 .aba-fechar { width: 22px; height: 22px; display: grid; place-items: center; border: 0; border-radius: 5px; background: none; opacity: .5; }
 .aba-fechar:hover { opacity: 1; background: var(--hover); }
-#faixa-disco { display: flex; align-items: center; gap: 10px; padding: 7px 14px; background: rgba(245, 196, 0, .16); border-bottom: 1px solid var(--amarelo); font-size: 13px; }
+#faixa-disco { display: flex; align-items: center; gap: 10px; padding: 7px 14px; background: var(--hover); border-bottom: 1px solid var(--amarelo); font-size: 13px; }
 #editor { flex: 1; min-height: 120px; position: relative; }
 #carregando { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texto-suave); }
 
@@ -212,7 +222,7 @@ a { color: var(--azul); }
 .terminal-topo .titulo { font-weight: 700; font-size: 13px; }
 #terminal-dica { font-size: 12px; color: var(--texto-suave); }
 #terminal { flex: 1; min-height: 0; padding: 4px 0 4px 12px; background: var(--editor); }
-[data-tema="escuro"] #terminal { background: #111a24; }
+[data-tema="escuro"] #terminal { background: #080d14; }
 [data-tema="claro"] #terminal { background: #f7f9fb; }
 
 /* ---------- rodapé ---------- */
@@ -270,6 +280,39 @@ button.rodape-item:hover { background: var(--hover); color: var(--texto); }
   #hub-detalhe, .separador { display: none; }
   #barra { gap: 6px; padding: 6px 8px; }
 }
+
+/* ---------- Visual da Equipe Cyborg ---------- */
+/* Só usa variáveis de cor: quando um tema de extensão troca as cores, isto acompanha. */
+.marca img { width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 0 0 1px var(--amarelo), 0 0 14px var(--brilho); }
+.atv.ativo { color: var(--amarelo); }
+.atv.ativo::before { background: var(--marca); box-shadow: 0 0 8px var(--marca); }
+#barra { background: linear-gradient(180deg, var(--superficie), var(--painel)); border-bottom: 2px solid var(--marca); box-shadow: 0 1px 0 var(--marca-escura), 0 2px 10px rgba(227, 32, 42, .18); position: relative; z-index: 3; }
+.sistema button.ativo { background: linear-gradient(180deg, #f2f7fa, var(--prata)); color: #06090f; box-shadow: 0 0 10px var(--brilho); }
+[data-tema="claro"] .sistema button.ativo { background: var(--texto); color: var(--fundo); }
+.aba.ativa { box-shadow: inset 0 2px 0 var(--marca); }
+/* só nos painéis do próprio app (os das extensões ficam como são) */
+:is([data-painel="arquivos"], [data-painel="extensoes"], [data-painel="config"], [data-painel="ajuda"]) > .painel-topo h2,
+#modal h2 { font-family: "Russo One", "Atkinson Hyperlegible", sans-serif; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; }
+:is([data-painel="arquivos"], [data-painel="extensoes"], [data-painel="config"], [data-painel="ajuda"]) > .painel-topo h2 { font-size: 14px; color: var(--prata); }
+:is([data-painel="arquivos"], [data-painel="extensoes"], [data-painel="config"], [data-painel="ajuda"]) > .painel-topo h2::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 4px; background: var(--marca); border-radius: 1px; }
+.terminal-topo .titulo { font-family: "Russo One", sans-serif; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; font-size: 12px; color: var(--prata); }
+.botao.primario { box-shadow: 0 0 12px var(--brilho); }
+.ext-cartao.ligada { border-color: var(--borda-forte); box-shadow: inset 3px 0 0 var(--amarelo); }
+
+/* nome do app no alto, como o letreiro do escudo */
+#marca-texto { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; user-select: none; margin-right: 4px; }
+#marca-texto .nome { font-family: "Russo One", sans-serif; font-size: 22px; letter-spacing: .04em; font-style: italic; }
+#marca-texto .cybor { color: var(--marca); text-shadow: 1.5px 1.5px 0 #9fe9f7, 0 0 12px rgba(227, 32, 42, .45); }
+#marca-texto .thon { color: #9fe9f7; text-shadow: 1.5px 1.5px 0 var(--marca-escura), 0 0 12px var(--brilho); }
+#marca-texto .equipe { margin-top: 4px; font-family: "Russo One", sans-serif; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-suave); }
+[data-tema="claro"] #marca-texto .cybor { text-shadow: 1.5px 1.5px 0 #7fd3e6; }
+[data-tema="claro"] #marca-texto .thon { color: #0d7fa0; text-shadow: 1.5px 1.5px 0 #f3b5b8; }
+@media (max-width: 1100px) { #marca-texto { display: none; } }
+
+/* tela de carregamento com o escudo da equipe */
+#carregando { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: "Russo One", sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+#carregando::before { content: ""; width: 168px; height: 168px; border-radius: 22px; background: url("../icons/logo-cyborg.jpg") center / cover; box-shadow: 0 0 0 2px var(--amarelo), 0 0 34px var(--brilho), 0 0 60px rgba(227, 32, 42, .25); animation: respirar 2.2s ease-in-out infinite; }
+@keyframes respirar { 50% { box-shadow: 0 0 0 2px var(--amarelo), 0 0 46px var(--brilho), 0 0 80px rgba(227, 32, 42, .35); } }
 
 /* ---------- Peças no estilo do VS Code (para as extensões) ---------- */
 #rodape-ext-esq { display: flex; gap: 12px; align-items: center; }

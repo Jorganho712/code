@@ -1,7 +1,7 @@
-"""Monta a pasta do site (GitHub Pages) do PyBorg Code.
+"""Monta a pasta do site (GitHub Pages) do Cyborthon.
 
 Uso:  python gerar_site.py
-Cria a pasta ../pyborg_code_site com tudo que vai para https://jorganho712.github.io/code/
+Cria a pasta ../cyborthon_site com tudo que vai para https://jorganho712.github.io/code/
 
 - O site não tem o servidor.py, então a lista de extensões vira o arquivo api/extensoes.
 - Só vão para o site as extensões do VS Code cuja licença deixa publicar (os arquivos delas
@@ -15,7 +15,7 @@ from pathlib import Path
 import servidor
 
 ORIGEM = Path(__file__).resolve().parent
-DESTINO = ORIGEM.parent / "pyborg_code_site"
+DESTINO = ORIGEM.parent / "cyborthon_site"
 
 SO_NO_COMPUTADOR = {"vscode-pokemon.js", "in-your-face.js", "softify.js"}
 IGNORAR = {"__pycache__"}
@@ -26,7 +26,9 @@ VSCODE_NO_SITE = {
     "ridiculous": ["media", "webview"],
 }
 
-LEIA_SITE = """# PyBorg Code
+LEIA_SITE = """# Cyborthon
+
+**Cyborg + Python** — o editor da Equipe de Robótica Cyborg.
 
 Editor de código para hubs **LEGO SPIKE Prime** com **Pybricks** ou com o sistema **SPIKE** original,
 com Bluetooth e extensões.

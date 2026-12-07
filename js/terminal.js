@@ -1,8 +1,8 @@
 // Terminal: mostra o que o hub escreve (print) e manda o que você digita para o hub.
 
 const CORES = {
-  escuro: { background: '#111a24', foreground: '#dbe4ee', cursor: '#f5c400', selectionBackground: '#2c4560', black: '#111a24', red: '#ff7a6e', green: '#4fd1a5', yellow: '#f5c400', blue: '#5fb0ff', magenta: '#d38cff', cyan: '#53d3e8', white: '#dbe4ee', brightBlack: '#6f8396' },
-  claro: { background: '#f7f9fb', foreground: '#1b2733', cursor: '#b88a00', selectionBackground: '#cfe0f2', black: '#1b2733', red: '#c8362b', green: '#13845f', yellow: '#8a6500', blue: '#1f6fc4', magenta: '#8b3fc7', cyan: '#0e7f93', white: '#5b6d80', brightBlack: '#7d8d9c' },
+  escuro: { background: '#080d14', foreground: '#dcebf2', cursor: '#6fd6ec', selectionBackground: '#1c3a52', black: '#080d14', red: '#ff5a62', green: '#4fd1a5', yellow: '#f5c400', blue: '#5fb0ff', magenta: '#d38cff', cyan: '#53d3e8', white: '#dbe4ee', brightBlack: '#6f8396' },
+  claro: { background: '#f7f9fb', foreground: '#1b2733', cursor: '#0d7fa0', selectionBackground: '#cfe0f2', black: '#1b2733', red: '#c8362b', green: '#13845f', yellow: '#8a6500', blue: '#1f6fc4', magenta: '#8b3fc7', cyan: '#0e7f93', white: '#5b6d80', brightBlack: '#7d8d9c' },
 };
 
 export function criarTerminal(container, { aoDigitar, aoClicarErro, fonte = 13, tema = 'escuro' }) {

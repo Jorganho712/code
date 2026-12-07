@@ -1,4 +1,4 @@
-"""Servidor local do PyBorg Code.
+"""Servidor local do Cyborthon.
 
 Abre o app numa janela própria do Chrome ou do Edge. O servidor só aceita pedidos do
 próprio computador (127.0.0.1) e só entrega arquivos: ele não grava nada.
@@ -222,7 +222,7 @@ def abrir_janela(preferido):
 def mostrar_erro(msg):
     try:
         import ctypes
-        ctypes.windll.user32.MessageBoxW(0, msg, "PyBorg Code", 0x10)
+        ctypes.windll.user32.MessageBoxW(0, msg, "Cyborthon", 0x10)
     except Exception:
         print(msg)
 
@@ -246,13 +246,13 @@ def main():
     try:
         servidor = http.server.ThreadingHTTPServer((HOST, PORTA), Pedidos)
     except OSError:
-        mostrar_erro(f"A porta {PORTA} está sendo usada por outro programa. Feche-o e abra o PyBorg Code de novo.")
+        mostrar_erro(f"A porta {PORTA} está sendo usada por outro programa. Feche-o e abra o Cyborthon de novo.")
         return
     if abrir:
         threading.Timer(0.3, abrir_janela, args=(preferido,)).start()
     if "--manter" not in args:
         threading.Thread(target=vigiar, args=(servidor,), daemon=True).start()
-    print(f"PyBorg Code em {ENDERECO}  (Ctrl+C para parar)")
+    print(f"Cyborthon em {ENDERECO}  (Ctrl+C para parar)")
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

@@ -140,7 +140,7 @@ export function desenharAjuda(app) {
     el('h3', {}, 'Atalhos'),
     el('table', { class: 'atalhos' }, ...atalhos.map(([k, t]) => el('tr', {}, el('td', {}, el('kbd', {}, k)), el('td', {}, t)))),
     el('h3', {}, 'Sobre'),
-    el('p', { class: 'nota' }, `PyBorg Code ${app.versao}. Compatível com hubs com firmware Pybricks (o compilador mpy-cross é do projeto Pybricks, licença MIT) e com o sistema SPIKE App 3 da LEGO (protocolo publicado pela LEGO Education). Editor Monaco e terminal xterm.js (licença MIT).`),
+    el('p', { class: 'nota' }, `Cyborthon ${app.versao}. Compatível com hubs com firmware Pybricks (o compilador mpy-cross é do projeto Pybricks, licença MIT) e com o sistema SPIKE App 3 da LEGO (protocolo publicado pela LEGO Education). Editor Monaco e terminal xterm.js (licença MIT).`),
   );
 }
 

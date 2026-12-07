@@ -1,4 +1,4 @@
-// PyBorg Code: junta todas as partes do app.
+// Cyborthon: junta todas as partes do app.
 
 import { $, $$, el, icone, aviso, debounce, divisor, emissor, tamanhoBonito, baixarArquivo } from './util.js';
 import { arquivos, MODELO_PYBRICKS, MODELO_SPIKE } from './arquivos.js';

@@ -1,4 +1,4 @@
-# PyBorg Code
+# Cyborthon
 
 Editor para programar o hub SPIKE Prime por Bluetooth. Ele funciona com o **Pybricks** e com o sistema **SPIKE** original da LEGO.
 
@@ -6,7 +6,7 @@ Editor para programar o hub SPIKE Prime por Bluetooth. Ele funciona com o **Pybr
 1. Dê dois cliques em **`Abrir Cyborg IDE.bat`**. O app abre numa janela própria do Chrome (ou do Edge, se não tiver Chrome).
 2. Na primeira vez precisa de internet, para baixar o editor e o compilador. Depois ele funciona sem internet.
 3. Para ter o app no menu Iniciar, clique em **Instalar app** no alto da janela.
-   - Se o botão não aparecer, use o menu ⋮ do navegador e escolha "Instalar PyBorg Code".
+   - Se o botão não aparecer, use o menu ⋮ do navegador e escolha "Instalar Cyborthon".
 
 ## Como usar
 - **Pybricks / SPIKE** (no alto): escolha o sistema do hub. Ao conectar, o app descobre sozinho e troca se precisar.
