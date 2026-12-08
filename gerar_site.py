@@ -16,6 +16,7 @@ import servidor
 
 ORIGEM = Path(__file__).resolve().parent
 DESTINO = ORIGEM.parent / "cyborthon_site"
+GUARDADO = ORIGEM.parent / "guardado_do_site"
 
 SO_NO_COMPUTADOR = {"vscode-pokemon.js", "in-your-face.js", "softify.js"}
 IGNORAR = {"__pycache__"}
@@ -87,18 +88,55 @@ def copiar_vscode():
                 shutil.copy2(lic, DESTINO / "vscode" / apelido / lic.name)
 
 
+def guardar_arquivos_seus(antiga, nova):
+    """Arquivos que alguém colocou na pasta do site (e que o site não gera) não são apagados:
+    vão para a pasta ../guardado_do_site."""
+    guardados = []
+    for f in antiga.rglob("*"):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(antiga)
+        if not (nova / rel).exists():
+            alvo = GUARDADO / rel
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            if alvo.exists():
+                alvo = alvo.with_name(f"{alvo.stem}_{int(f.stat().st_mtime)}{alvo.suffix}")
+            shutil.move(str(f), str(alvo))
+            guardados.append(alvo)
+    return guardados
+
+
 def main():
+    global DESTINO
+    final = DESTINO
+    DESTINO = final.with_name(final.name + "_novo")
     if DESTINO.exists():
         shutil.rmtree(DESTINO)
     DESTINO.mkdir()
-    copiar_app()
-    exts = lista_extensoes()
-    copiar_vscode()
-    (DESTINO / ".nojekyll").write_text("", encoding="utf-8")
-    (DESTINO / "README.md").write_text(LEIA_SITE, encoding="utf-8")
+    construir()
+    guardados = guardar_arquivos_seus(final, DESTINO) if final.exists() else []
+    if final.exists():
+        shutil.rmtree(final)
+    DESTINO.rename(final)
+    DESTINO = final
     arquivos = [f for f in DESTINO.rglob("*") if f.is_file()]
     print(f"Site pronto em {DESTINO}")
     print(f"{len(arquivos)} arquivos, {sum(f.stat().st_size for f in arquivos) // 1024} KB")
+    for g in guardados:
+        print("Arquivo seu que estava na pasta do site foi guardado em:", g)
+
+
+def construir():
+    copiar_app()
+    exts = lista_extensoes()
+    copiar_vscode()
+    # Programa do robô da equipe, na pasta robo/
+    robo = ORIGEM.parent / "cyborg_code.py"
+    if robo.exists():
+        (DESTINO / "robo").mkdir(exist_ok=True)
+        shutil.copy2(robo, DESTINO / "robo" / "cyborg_code.py")
+    (DESTINO / ".nojekyll").write_text("", encoding="utf-8")
+    (DESTINO / "README.md").write_text(LEIA_SITE, encoding="utf-8")
     print("Extensões no site:", ", ".join(exts))
 
 

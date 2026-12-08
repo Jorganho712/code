@@ -1,5 +1,5 @@
 // Guarda o app no computador para abrir mesmo sem internet ou sem o servidor ligado.
-const VERSAO = 'cyborthon-v5';
+const VERSAO = 'cyborthon-v6';
 const APP = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo-cyborg.jpg',

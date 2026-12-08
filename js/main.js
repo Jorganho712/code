@@ -183,6 +183,9 @@ function ligarHub() {
   let criticaAvisada = false;
   let dicaParado = false;
   let estavaRodando = false;
+  let viuDesligando = false;
+  let programaParouEm = 0;
+  const hora = () => new Date().toLocaleTimeString('pt-BR');
   hub.on('status', (s) => {
     desenharHub();
     if (s.bateriaCritica && !criticaAvisada) {
@@ -197,12 +200,29 @@ function ligarHub() {
       dicaParado = true;
       aviso('O programa terminou. Dica: sem programa rodando e sem o app conectado, o hub desliga sozinho depois de alguns minutos. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
     }
+    // Diário do hub: anota no terminal o que acontece (ajuda a descobrir por que ele desliga)
+    if (s.rodando && !estavaRodando) terminal.info(`[${hora()}] ▶ Programa rodando no hub.`);
+    if (!s.rodando && estavaRodando) {
+      programaParouEm = Date.now();
+      terminal.info(`[${hora()}] ■ O programa do hub terminou.`);
+    }
+    if (s.desligando && !viuDesligando) {
+      viuDesligando = true;
+      terminal.info(`[${hora()}] ⏻ O hub avisou que vai desligar.`);
+    }
     estavaRodando = s.rodando;
+  });
+  hub.on('estado', (e) => {
+    if (e === 'conectado') { viuDesligando = false; programaParouEm = 0; return; }
+    if (e !== 'desconectado') return;
+    const depois = programaParouEm ? (Date.now() - programaParouEm) / 1000 : null;
+    terminal.info(`[${hora()}] ✖ Bluetooth desconectou` + (depois !== null && depois < 15 ? ` (${depois.toFixed(1)} s depois do programa terminar).` : '.'));
+    programaParouEm = 0;
   });
   hub.on('desligou', ({ bateria }) => {
     const motivo = bateria
       ? 'A bateria está fraca demais. Carregue o hub e ligue de novo.'
-      : 'Pode ter sido porque o botão do meio foi segurado por 2 segundos, ou por um erro do firmware Pybricks antigo. Ligue no botão do meio e clique no Bluetooth.';
+      : 'Pode ter sido o botão do meio segurado por 2 segundos, ou o programa terminando com o Bluetooth conectado. Veja no terminal o que aconteceu antes. Ligue no botão do meio e clique no Bluetooth.';
     aviso(`O hub desligou. ${motivo}`, 'erro', { ms: 15000 });
     terminal.info(`O hub desligou. ${motivo}`);
   });

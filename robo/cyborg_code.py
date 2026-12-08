@@ -727,19 +727,29 @@ def executar_missao(indice):
 # ============================================================
 # PROGRAMA PRINCIPAL (sempre por último)
 # ============================================================
+print("cyborg_code (versão de 08/12): toque no botão do meio cancela a missão")
 calibrate()
 
 missao_atual = 0
 
-while True:
-    mostrar_missao(missao_atual)
-    botoes = esperar_clique()
+try:
+    while True:
+        mostrar_missao(missao_atual)
+        botoes = esperar_clique()
 
-    if Button.CENTER in botoes:
-        executar_missao(missao_atual)
-    elif Button.RIGHT in botoes:
-        missao_atual = (missao_atual + 1) % len(missoes)
-    elif Button.LEFT in botoes:
-        missao_atual = (missao_atual - 1) % len(missoes)
+        if Button.CENTER in botoes:
+            executar_missao(missao_atual)
+        elif Button.RIGHT in botoes:
+            missao_atual = (missao_atual + 1) % len(missoes)
+        elif Button.LEFT in botoes:
+            missao_atual = (missao_atual - 1) % len(missoes)
+except SystemExit:
+    # Parado pelo botão Parar do app (ou ao mandar um programa novo)
+    print("Programa parado pelo app.")
+    raise
+except Exception as erro:
+    # O menu nunca deveria parar sozinho: se parar, mostra o motivo
+    print("O menu de missões parou por um erro:", erro)
+    raise
     
      
