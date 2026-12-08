@@ -1,5 +1,5 @@
 // Guarda o app no computador para abrir mesmo sem internet ou sem o servidor ligado.
-const VERSAO = 'cyborthon-v6';
+const VERSAO = 'cyborthon-v7';
 const APP = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-192.png',
   'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo-cyborg.jpg',
@@ -9,7 +9,7 @@ const APP = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSAO).then((c) => Promise.all(APP.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then((c) => Promise.all(APP.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -30,7 +30,9 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === location.origin) {
     if (url.pathname.endsWith('/api/ping')) return;
     // Do app: tenta o servidor primeiro (pega atualizações); sem servidor, usa a cópia.
-    e.respondWith(fetch(req).then((r) => {
+    // 'no-cache' confere se mudou no servidor, em vez de usar a cópia de até 10 min do navegador.
+    const buscar = req.mode === 'navigate' ? fetch(req) : fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+    e.respondWith(buscar.then((r) => {
       if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(url.origin + url.pathname, copia)); }
       return r;
     }).catch(async () => {

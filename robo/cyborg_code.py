@@ -661,6 +661,11 @@ def missao_8():
     anexo(D, -2000, 9999)
     drive_cm(-100, 9999)
 
+def missao_9():
+    drive_cm(48.4, 999)
+    anexo(D, 1000, 1000)
+    drive_cm(-13.5, 400)
+
 missoes = [
     missao_1,
     missao_2,
@@ -669,7 +674,8 @@ missoes = [
     missao_5,
     missao_6,
     missao_7,
-    missao_8
+    missao_8,
+    missao_9
 ]
 
 
@@ -681,9 +687,13 @@ def mostrar_missao(indice):
     hub.display.char(str(indice + 1))
 
 
+ultimo_aperto_ms = 0
+
+
 def esperar_soltar():
     # Espera soltar os botões. Se o botão do MEIO ficar apertado tempo demais,
     # a luz fica VERMELHA para avisar: com 2 segundos o hub desliga.
+    global ultimo_aperto_ms
     botoes = set()
     relogio = StopWatch()
     avisou = False
@@ -693,6 +703,9 @@ def esperar_soltar():
             hub.light.on(Color.RED)
             avisou = True
         wait(10)
+    ultimo_aperto_ms = relogio.time()
+    if Button.CENTER in botoes and ultimo_aperto_ms > 700:
+        print("Cuidado: o botão do meio ficou apertado", ultimo_aperto_ms, "ms. Com 2000 ms o hub desliga.")
     wait(30)
     return botoes
 
@@ -709,9 +722,9 @@ def executar_missao(indice):
     try:
         missoes[indice]()
     except MissaoCancelada:
-        print("Missão cancelada.")
         # Espera soltar os botões para não contar como um clique no menu
         esperar_soltar()
+        print("Missão", indice + 1, "cancelada. Botão do meio apertado por", ultimo_aperto_ms, "ms.")
     except Exception as erro:
         # Qualquer outro erro: mostra no console e volta para o menu de missões
         print("ERRO na missão", indice + 1, ":", erro)
@@ -727,29 +740,64 @@ def executar_missao(indice):
 # ============================================================
 # PROGRAMA PRINCIPAL (sempre por último)
 # ============================================================
-print("cyborg_code (versão de 08/12): toque no botão do meio cancela a missão")
+def diagnostico_inicial():
+    # Mostra no terminal a versão do programa e POR QUE o hub desligou da última vez
+    print("cyborg_code (versão 2 de 08/12): toque no botão do meio cancela a missão")
+    try:
+        from pybricks import version
+        print("Firmware:", version)
+    except Exception:
+        pass
+    motivo = None
+    try:
+        motivo = hub.system.info()["reset_reason"]
+    except Exception:
+        try:
+            motivo = hub.system.reset_reason()
+        except Exception:
+            pass
+    explicacao = {
+        0: "foi desligado normalmente (botão do meio segurado 2 s, bateria fraca ou parado sem programa).",
+        1: "reiniciou sozinho (por exemplo, depois de atualizar o firmware).",
+        2: "TRAVOU (erro no firmware do hub). Não foi o botão nem a bateria.",
+    }
+    if motivo is not None:
+        print("Da última vez, o hub", explicacao.get(motivo, "parou por um motivo desconhecido ({}).".format(motivo)))
+    print("Bateria:", hub.battery.voltage(), "mV")
+    # "OK" na tela do hub = esta versão nova está rodando
+    hub.display.text("OK", on=300, off=50)
+
+
+diagnostico_inicial()
 calibrate()
 
 missao_atual = 0
 
 try:
     while True:
-        mostrar_missao(missao_atual)
-        botoes = esperar_clique()
+        try:
+            mostrar_missao(missao_atual)
+            botoes = esperar_clique()
 
-        if Button.CENTER in botoes:
-            executar_missao(missao_atual)
-        elif Button.RIGHT in botoes:
-            missao_atual = (missao_atual + 1) % len(missoes)
-        elif Button.LEFT in botoes:
-            missao_atual = (missao_atual - 1) % len(missoes)
+            if Button.CENTER in botoes:
+                executar_missao(missao_atual)
+            elif Button.RIGHT in botoes:
+                missao_atual = (missao_atual + 1) % len(missoes)
+            elif Button.LEFT in botoes:
+                missao_atual = (missao_atual - 1) % len(missoes)
+        except MissaoCancelada:
+            # Toque no botão do meio fora de uma missão: só ignora
+            esperar_soltar()
+        except Exception as erro:
+            # Qualquer erro no menu: mostra e CONTINUA (o programa não pode parar,
+            # porque o programa terminando com o Bluetooth ligado pode desligar o hub)
+            print("Erro no menu (o programa continua):", erro)
+            wait(500)
 except SystemExit:
-    # Parado pelo botão Parar do app (ou ao mandar um programa novo)
-    print("Programa parado pelo app.")
-    raise
-except Exception as erro:
-    # O menu nunca deveria parar sozinho: se parar, mostra o motivo
-    print("O menu de missões parou por um erro:", erro)
+    if Button.CENTER in hub.buttons.pressed():
+        print("Programa parado: o botão do meio ficou segurado 2 s, então o hub vai desligar.")
+    else:
+        print("Programa parado pelo app.")
     raise
     
      

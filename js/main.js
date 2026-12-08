@@ -198,7 +198,7 @@ function ligarHub() {
     // Pybricks: sem programa rodando, o hub se desliga sozinho depois de um tempo parado
     if (hub.sistema === 'pybricks' && estavaRodando && !s.rodando && !s.desligando && !dicaParado) {
       dicaParado = true;
-      aviso('O programa terminou. Dica: sem programa rodando e sem o app conectado, o hub desliga sozinho depois de alguns minutos. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
+      aviso('O programa terminou. Dica: sem programa rodando e sem o app conectado, o hub desliga sozinho em 3 minutos. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
     }
     // Diário do hub: anota no terminal o que acontece (ajuda a descobrir por que ele desliga)
     if (s.rodando && !estavaRodando) terminal.info(`[${hora()}] ▶ Programa rodando no hub.`);
@@ -212,12 +212,19 @@ function ligarHub() {
     }
     estavaRodando = s.rodando;
   });
+  let estadoAntes = 'desconectado';
   hub.on('estado', (e) => {
+    const antes = estadoAntes;
+    estadoAntes = e;
     if (e === 'conectado') { viuDesligando = false; programaParouEm = 0; return; }
-    if (e !== 'desconectado') return;
+    // Só anota a queda de verdade (não cada tentativa de reconectar que falha)
+    if (e !== 'desconectado' || antes !== 'conectado') return;
     const depois = programaParouEm ? (Date.now() - programaParouEm) / 1000 : null;
-    terminal.info(`[${hora()}] ✖ Bluetooth desconectou` + (depois !== null && depois < 15 ? ` (${depois.toFixed(1)} s depois do programa terminar).` : '.'));
+    terminal.info(`[${hora()}] ✖ Bluetooth desconectou` + (hub.saindo ? ' (você desconectou).' : depois !== null && depois < 15 ? ` (${depois.toFixed(1)} s depois do programa terminar).` : '.'));
     programaParouEm = 0;
+    if (hub.saindo && config.sistema === 'pybricks' && !estavaRodando) {
+      aviso('Desconectado. O hub está sem programa rodando: ele desliga sozinho em 3 minutos. Para deixar ligado, aperte o botão do meio do hub para começar o programa.', 'info', { ms: 12000 });
+    }
   });
   hub.on('desligou', ({ bateria }) => {
     const motivo = bateria
