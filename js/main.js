@@ -146,6 +146,18 @@ function desenharHub() {
   desenharSistema();
 }
 
+// Pybricks 3.x tem erros que fazem o hub desligar sozinho (corrigidos na versão 4)
+let firmwareAvisado = false;
+function avisarFirmwareAntigo() {
+  if (firmwareAvisado || hub.sistema !== 'pybricks') return;
+  const m = /(\d+)\.(\d+)/.exec(hub.proto?.firmware || '');
+  if (!m || Number(m[1]) >= 4) return;
+  firmwareAvisado = true;
+  const versao = `${m[1]}.${m[2]}`;
+  aviso(`O firmware Pybricks deste hub é antigo (${versao}). Essa versão tem erros que fazem o hub desligar sozinho, por exemplo quando o Bluetooth desconecta. Atualize o firmware no site code.pybricks.com.`, 'erro', { ms: 15000 });
+  terminal.erro(`Firmware Pybricks ${versao}: versão antiga. A versão 4 corrigiu vários casos do hub desligar sozinho. Atualize em https://code.pybricks.com (lá tem a opção de instalar o firmware no hub).`);
+}
+
 function ligarHub() {
   const lerErros = leitorDeErros((quadros, mensagem) => {
     const q = [...quadros].reverse().find((x) => arquivos.existe(x.arquivo)) || (quadros.length && ultimoRodado ? { arquivo: ultimoRodado, linha: quadros[quadros.length - 1].linha } : null);
@@ -162,6 +174,7 @@ function ligarHub() {
         aviso(`Este hub está com o sistema ${NOME_SISTEMA[hub.sistema]}. Troquei para esse modo.`, 'info', { ms: 6000 });
       }
       terminal.info(`Conectado a ${hub.nome} (${hub.detalhe}).`);
+      avisarFirmwareAntigo();
       eventos.emit('conectado', { nome: hub.nome, sistema: hub.sistema });
     }
     if (e === 'desconectado') eventos.emit('desconectado');
@@ -182,14 +195,14 @@ function ligarHub() {
     // Pybricks: sem programa rodando, o hub se desliga sozinho depois de um tempo parado
     if (hub.sistema === 'pybricks' && estavaRodando && !s.rodando && !s.desligando && !dicaParado) {
       dicaParado = true;
-      aviso('O programa terminou. Dica: sem programa rodando, o hub desliga sozinho depois de alguns minutos parado. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
+      aviso('O programa terminou. Dica: sem programa rodando e sem o app conectado, o hub desliga sozinho depois de alguns minutos. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
     }
     estavaRodando = s.rodando;
   });
   hub.on('desligou', ({ bateria }) => {
     const motivo = bateria
       ? 'A bateria está fraca demais. Carregue o hub e ligue de novo.'
-      : 'Pode ter sido porque ficou parado sem programa rodando, ou porque o botão do meio foi segurado por 3 segundos. Ligue no botão do meio e clique no Bluetooth.';
+      : 'Pode ter sido porque o botão do meio foi segurado por 2 segundos, ou por um erro do firmware Pybricks antigo. Ligue no botão do meio e clique no Bluetooth.';
     aviso(`O hub desligou. ${motivo}`, 'erro', { ms: 15000 });
     terminal.info(`O hub desligou. ${motivo}`);
   });
