@@ -88,17 +88,25 @@ export class Hub {
 
   async aoCair() {
     if (this.estado === 'desconectado' && !this.proto) return;
+    // O hub avisa antes de desligar (Pybricks): aí não adianta tentar reconectar
+    const desligou = Boolean(this.proto?.desligando);
+    const bateria = Boolean(this.proto?.bateriaCritica || this.proto?.bateriaFraca);
     this.proto?.encerrar();
     this.proto = null;
     this.mudarEstado('desconectado');
-    if (!this.saindo && this.reconectarSozinho && this.device) {
+    if (this.saindo) return;
+    if (desligou) {
+      this.emit('desligou', { bateria });
+      return;
+    }
+    if (this.reconectarSozinho && this.device) {
       this.emit('aviso', 'A conexão caiu. Tentando reconectar…');
       for (let i = 0; i < 3; i++) {
         await new Promise((r) => setTimeout(r, 1000 + i * 1500));
         if (this.estado !== 'desconectado' || this.saindo) return;
         try { await this.conectarAparelho(this.device); this.emit('aviso', 'Reconectado!'); return; } catch { /* tenta de novo */ }
       }
-      this.emit('aviso', 'Não consegui reconectar. Clique no Bluetooth para conectar de novo.');
+      this.emit('aviso', 'Não consegui reconectar. Se a luz do hub apagou, ele desligou: ligue no botão do meio e clique no Bluetooth.');
     }
   }
 

@@ -50,6 +50,9 @@ export class ProtocoloPybricks {
   }
 
   get rodando() { return Boolean(this.flags & FLAG.RODANDO); }
+  get bateriaFraca() { return Boolean(this.flags & (FLAG.BATERIA_FRACA | FLAG.BATERIA_CRITICA)); }
+  get bateriaCritica() { return Boolean(this.flags & FLAG.BATERIA_CRITICA); }
+  get desligando() { return Boolean(this.flags & FLAG.DESLIGANDO); }
   get detalhe() { return this.firmware ? `Pybricks ${this.firmware}` : 'Pybricks'; }
 
   aoNotificar(e) { this.receber(new Uint8Array(e.target.value.buffer)); }
@@ -60,7 +63,7 @@ export class ProtocoloPybricks {
       const flags = new DataView(b.buffer, b.byteOffset).getUint32(1, true);
       const antes = this.flags;
       this.flags = flags;
-      this.aviso('status', { rodando: this.rodando, bateriaFraca: Boolean(flags & FLAG.BATERIA_FRACA), bateriaCritica: Boolean(flags & FLAG.BATERIA_CRITICA), mudou: antes !== flags });
+      this.aviso('status', { rodando: this.rodando, bateriaFraca: this.bateriaFraca, bateriaCritica: this.bateriaCritica, desligando: this.desligando, mudou: antes !== flags });
     } else if (b[0] === EVT.STDOUT) {
       this.aviso('saida', this.decodificador.decode(b.subarray(1), { stream: true }));
     } else if (b[0] === EVT.APPDATA) {

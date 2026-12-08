@@ -134,7 +134,8 @@ function desenharHub() {
   if (hub.estado === 'conectado') {
     $('#hub-nome').textContent = hub.nome;
     const bat = hub.proto?.bateria;
-    $('#hub-detalhe').textContent = [hub.detalhe, estado === 'rodando' ? 'rodando' : 'pronto', bat !== null && bat !== undefined ? `bateria ${bat}%` : null].filter(Boolean).join(', ');
+    const textoBat = bat !== null && bat !== undefined ? `bateria ${bat}%` : hub.proto?.bateriaFraca ? 'bateria fraca' : null;
+    $('#hub-detalhe').textContent = [hub.detalhe, estado === 'rodando' ? 'rodando' : 'pronto', textoBat].filter(Boolean).join(', ');
   } else if (hub.estado === 'conectando') {
     $('#hub-nome').textContent = hub.device?.name || 'Hub';
     $('#hub-detalhe').textContent = 'Conectando…';
@@ -166,13 +167,33 @@ function ligarHub() {
     if (e === 'desconectado') eventos.emit('desconectado');
   });
   let bateriaAvisada = false;
+  let criticaAvisada = false;
+  let dicaParado = false;
+  let estavaRodando = false;
   hub.on('status', (s) => {
     desenharHub();
-    if ((s.bateriaFraca || (s.bateria !== undefined && s.bateria <= 15)) && !bateriaAvisada) {
+    if (s.bateriaCritica && !criticaAvisada) {
+      criticaAvisada = bateriaAvisada = true;
+      aviso('A bateria do hub está quase acabando. Ele vai desligar sozinho para proteger a bateria. Carregue agora.', 'erro', { ms: 15000 });
+    } else if ((s.bateriaFraca || (s.bateria !== undefined && s.bateria <= 15)) && !bateriaAvisada) {
       bateriaAvisada = true;
-      aviso('A bateria do hub está fraca. Carregue logo.', 'erro', { ms: 10000 });
+      aviso('A bateria do hub está fraca. Com bateria fraca o hub pode desligar sozinho quando você manda o programa ou quando os motores puxam força. Carregue logo.', 'erro', { ms: 12000 });
     }
+    // Pybricks: sem programa rodando, o hub se desliga sozinho depois de um tempo parado
+    if (hub.sistema === 'pybricks' && estavaRodando && !s.rodando && !s.desligando && !dicaParado) {
+      dicaParado = true;
+      aviso('O programa terminou. Dica: sem programa rodando, o hub desliga sozinho depois de alguns minutos parado. Para ele ficar ligado, deixe um programa rodando (o menu de missões, por exemplo).', 'info', { ms: 12000 });
+    }
+    estavaRodando = s.rodando;
   });
+  hub.on('desligou', ({ bateria }) => {
+    const motivo = bateria
+      ? 'A bateria está fraca demais. Carregue o hub e ligue de novo.'
+      : 'Pode ter sido porque ficou parado sem programa rodando, ou porque o botão do meio foi segurado por 3 segundos. Ligue no botão do meio e clique no Bluetooth.';
+    aviso(`O hub desligou. ${motivo}`, 'erro', { ms: 15000 });
+    terminal.info(`O hub desligou. ${motivo}`);
+  });
+  hub.on('estado', (e) => { if (e !== 'conectado') estavaRodando = false; });
   hub.on('saida', (t) => {
     terminal.escrever(t);
     lerErros(t);
@@ -259,13 +280,18 @@ async function enviar(codigo, nome, soBaixar) {
     resumo = `slot ${config.slot}, ${tamanhoBonito(new TextEncoder().encode(codigo).length)}`;
   }
   if (config.limparAoRodar && !soBaixar) terminal.limpar();
-  terminal.info(`${soBaixar ? '⬇ Enviando' : '▶ Rodando'} ${nome} (${resumo})`);
+  terminal.info(`${soBaixar ? '💾 Salvando no hub' : '▶ Rodando'} ${nome} (${resumo})`);
   ultimoRodado = nome;
-  await hub.baixar(dados, { rodar: !soBaixar, slot: config.slot, aoProgresso: (p) => progresso(p, 'Enviando ' + Math.round(p * 100) + '%') });
+  await hub.baixar(dados, { rodar: !soBaixar, slot: config.slot, aoProgresso: (p) => progresso(p, (soBaixar ? 'Salvando ' : 'Enviando ') + Math.round(p * 100) + '%') });
   if (soBaixar) {
-    const comoRodar = hub.sistema === 'spike' ? `Ele está no slot ${config.slot}; rode pelo hub.` : 'Aperte o botão do hub para rodar.';
-    aviso(`Programa enviado. ${comoRodar}`, 'ok');
-    terminal.info('Programa enviado. ' + comoRodar);
+    if (hub.sistema === 'spike') {
+      aviso(`Salvo no hub, no slot ${config.slot}. Escolha esse slot no hub e aperte o botão do meio para rodar.`, 'ok', { ms: 9000 });
+      terminal.info(`Salvo no slot ${config.slot}. Ele continua no hub mesmo depois de desligar.`);
+    } else {
+      aviso('Salvo no hub! Para rodar sem o computador, aperte o botão do meio do hub. Para guardar de vez, desligue o hub segurando o botão do meio (não tire a bateria nem deixe ela acabar).', 'ok', { ms: 12000 });
+      terminal.info('Salvo no hub. Aperte o botão do meio para rodar.');
+      terminal.info('O Pybricks grava o programa de vez quando o hub é desligado pelo botão do meio. Se a bateria for tirada ou acabar de repente, o programa pode se perder.');
+    }
   }
 }
 
@@ -367,6 +393,7 @@ async function iniciar() {
     '#ext-nova': ['mais', 17], '#ext-instalar': ['importar', 17], '#term-copiar': ['copiar', 15], '#term-salvar': ['salvar', 15], '#term-limpar': ['limpar', 15],
   };
   for (const [sel, [nome, t]] of Object.entries(botoes)) $(sel).innerHTML = icone(nome, t);
+  $('#btn-baixar').append(el('span', { class: 'rotulo' }, 'Salvar no hub'));
   for (let i = 0; i < 20; i++) $('#slot').append(el('option', { value: String(i) }, String(i)));
 
   document.documentElement.dataset.tema = config.tema;

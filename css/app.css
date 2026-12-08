@@ -102,6 +102,10 @@ a { color: var(--azul); }
 .redondo.pequeno { width: 36px; height: 36px; }
 .redondo.ext { width: auto; min-width: 36px; height: 36px; padding: 0 10px; border-radius: 18px; gap: 6px; display: flex; align-items: center; }
 .redondo.ext .rotulo { font-size: 13px; }
+.redondo.salvar-hub { padding: 0 14px 0 11px; border-color: var(--amarelo); color: var(--amarelo); font-weight: 600; }
+.redondo.salvar-hub:hover:not(:disabled) { border-color: var(--amarelo); background: var(--hover); }
+.enviando .redondo.salvar-hub { opacity: .6; pointer-events: none; }
+@media (max-width: 900px) { .redondo.salvar-hub .rotulo { display: none; } .redondo.salvar-hub { padding: 0; width: 36px; justify-content: center; } }
 .redondo.rodar { width: 54px; height: 54px; background: radial-gradient(circle at 35% 30%, #c8f4fd, var(--amarelo) 55%, var(--amarelo-escuro)); border-color: var(--amarelo); color: var(--sobre-amarelo); box-shadow: 0 0 0 4px var(--brilho), 0 0 18px var(--brilho); }
 .redondo.rodar:hover:not(:disabled) { filter: brightness(1.12); box-shadow: 0 0 0 5px var(--brilho), 0 0 26px var(--brilho); }
 .redondo.parar { color: var(--vermelho); }
