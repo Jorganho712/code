@@ -662,9 +662,16 @@ def missao_8():
     drive_cm(-100, 9999)
 
 def missao_9():
-    drive_cm(48.4, 999)
-    anexo(D, 1000, 1000)
-    drive_cm(-13.5, 400)
+    drive_cm(51, 999)
+    anexo(C, -800, 1000)
+    drive_cm(-100, 400)
+    esperar(500)
+    drive_cm(49, 999)
+    anexo(D, 400, 1000)
+    drive_cm(3, 999)
+    anexo(D, 750, 1000)
+    drive_cm(-17.85, 400)
+    anexo(D, -1000, 1000)
 
 missoes = [
     missao_1,
@@ -742,7 +749,7 @@ def executar_missao(indice):
 # ============================================================
 def diagnostico_inicial():
     # Mostra no terminal a versão do programa e POR QUE o hub desligou da última vez
-    print("cyborg_code (versão 2 de 08/12): toque no botão do meio cancela a missão")
+    print("cyborg_code (versão 3 de 09/12): toque no botão do meio cancela a missão")
     try:
         from pybricks import version
         print("Firmware:", version)

@@ -70,7 +70,7 @@ Segure o botão do meio até a luz apagar (uns 2 segundos).
 
 Quando o programa começa, o hub mostra **OK**, e o terminal do Cyborthon escreve:
 
-`cyborg_code (versão 2 de 08/12): toque no botão do meio cancela a missão`
+`cyborg_code (versão 3 de 09/12): toque no botão do meio cancela a missão`
 
 Se não aparecer o **OK**, o hub está com um programa antigo: mande de novo o programa desta pasta (`robo/cyborg_code.py`).
 
